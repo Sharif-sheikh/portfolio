@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Md. Shorif Mia, developer portfolio</title>
+<meta name="claude:search" content="A personal developer portfolio with a live age counter, birthday countdown, a clickable knight-path chessboard, expandable projects and contest results. Light and dark themes.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#eef2fb;--ink:#111b3d;--card:#fff;--line:#c9d2ea;--hi:#3346d3;--pop:#ffb627;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1533;--ink:#e9edff;--card:#19224a;--line:#313d72;--hi:#8d9bff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1533;--ink:#e9edff;--card:#19224a;--line:#313d72;--hi:#8d9bff;color-scheme:dark}
+*{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+main,nav{max-width:1000px;margin:auto;padding:16px 20px}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav b{margin-right:auto}
+a{color:var(--hi)}
+button{font:inherit;cursor:pointer;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 14px}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;padding:30px 0}
+h1{font-size:clamp(2.8rem,8vw,5.5rem);line-height:.95;font-weight:800;letter-spacing:-.03em}
+h2{font-size:2rem;margin:56px 0 16px}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));border:2px solid var(--ink);aspect-ratio:1}
+#board button{min-width:0;min-height:0;overflow:hidden;line-height:1;border:0;border-radius:0;padding:0;background:var(--card);font-size:clamp(14px,3.5vw,24px);font-weight:700}
+#board button.d{background:var(--line)}
+#board button.p{background:var(--pop);color:#111b3d}
+#clock{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:#111b3d;color:#fff;padding:18px;border-radius:18px;text-align:center}
+#clock strong{display:block;font-size:clamp(1.5rem,6vw,3.6rem);font-variant-numeric:tabular-nums;color:var(--pop)}
+#clock span{font-size:.8rem}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-size:1.35rem;font-weight:700}
+summary:hover{color:var(--hi)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button[aria-pressed=true]{background:var(--hi);color:var(--bg)}
+li.off{opacity:.25}
+.skills{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.skills li{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:6px 16px;transition:opacity .2s}
+@media(max-width:700px){.hero{grid-template-columns:1fr}#clock{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><b>Md. Shorif Mia</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contests">Contests</a><a href="#contact">Contact</a><button id="theme">Switch theme</button></nav>
+<main>
+<div class="hero">
+<div><h1>I build software and study how it ages.</h1>
+<p style="margin-top:18px">Computer science student at Begum Rokeya University, Rangpur. I work with Python and Django, research software evolution, and compete in programming contests.</p></div>
+<div><div id="board" aria-label="Knight path board"></div><p id="msg" aria-live="polite">Tap any square to send the knight there by the shortest route.</p></div>
+</div>
+<h2>Time I’ve been running</h2>
+<div id="clock"></div>
+<p id="next" style="margin-top:10px"></p>
+
+<h2 id="projects">Projects</h2>
+<details open><summary>Chess Game Review</summary><p>Game review and analysis on the web (Django, React) and desktop (PySide6), sharing one engine core with Stockfish. Includes Celery background analysis, board arrows, PDF and PGN export, Docker Compose and 193+ tests.</p></details>
+<details><summary>Lehman’s Laws thesis</summary><p>An empirical re-examination of Lehman’s Laws of software evolution on Django and Flask, with a corrected mining pipeline built on GitPython, PyDriller and Radon.</p></details>
+<details><summary>ProjectFlow</summary><p>A project management web app built with Django, MySQL and Bootstrap.</p></details>
+<details><summary>Flower classifier</summary><p>A CNN built from scratch to recognise hibiscus, jungle geranium, marigold and rose from self-collected photos.</p></details>
+
+<h2 id="skills">Skills</h2>
+<div class="chips" id="filters"></div>
+<ul class="skills">
+<li data-g="Languages">Python</li><li data-g="Languages">C++</li><li data-g="Languages">Java</li><li data-g="Web">Django</li><li data-g="Web">React</li><li data-g="Web">MySQL</li><li data-g="Web">Bootstrap</li><li data-g="Research">PyDriller</li><li data-g="Research">GitPython</li><li data-g="Research">Radon</li><li data-g="Research">PyTorch</li>
+</ul>
+
+<h2 id="contests">Contests</h2>
+<details open><summary>ICPC Dhaka Regional 2026</summary><p>Team BRUR_Doomsday. Ranked 144th of 276 teams in the onsite round.</p></details>
+<details><summary>Regional and campus contests</summary><p>5th (2025) and 8th (2024) at the Rangpur Divisional Collegiate Programming Contest, 2nd solo at BRUR CSE Fest 2024, and a KUET IUPC participant.</p></details>
+
+<h2 id="contact">Contact</h2>
+<p>Email <a href="mailto:cse12005011brur@gmail.com">cse12005011brur@gmail.com</a>. Expected graduation: January 2027.</p>
+<p style="margin:8px 0 30px">Codeforces handle: Md.Shorif_mia</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), OFF=216e5;
+// Wall-clock time in Bangladesh (UTC+6), stored in UTC fields
+const birth=Date.UTC(2000,10,20,22,30);
+const add=m=>{const d=new Date(birth);d.setUTCMonth(d.getUTCMonth()+m);return d.getTime()};
+function tick(){
+ const now=Date.now()+OFF,n=new Date(now);
+ let m=(n.getUTCFullYear()-2000)*12+n.getUTCMonth()-10;
+ if(add(m)>now)m--;
+ let s=Math.floor((now-add(m))/1000);
+ const v=[m/12|0,m%12,s/86400|0,s/3600%24|0,s/60%60|0,s%60];
+ $('clock').innerHTML=['years','months','days','hours','minutes','seconds'].map((l,i)=>`<div><strong>${v[i]}</strong><span>${l}</span></div>`).join('');
+ const y=(m/12|0)+1, left=Math.ceil((add(y*12)-now)/864e5);
+ $('next').textContent=`Born 20 November 2000, 10:30 PM (Bangladesh time). Turning ${y} in ${left} days.`;
+}
+tick();setInterval(tick,1000);
+
+let pos=57;const cells=[];
+for(let i=0;i<64;i++){const b=document.createElement('button');b.setAttribute('aria-label','abcdefgh'[i%8]+(8-(i/8|0)));b.onclick=()=>go(i);$('board').append(b);cells.push(b)}
+function paint(path=[]){cells.forEach((c,i)=>{c.className=((i%8+(i/8|0))%2?'d':'')+(path.includes(i)?' p':'');const k=path.indexOf(i);c.textContent=i===pos?'♞':k>0?k:''})}
+function go(t){
+ const prev={[pos]:null},q=[pos];
+ for(const a of q)for(const[dx,dy]of[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){
+  const x=a%8+dx,y=(a/8|0)+dy,b=y*8+x;
+  if(x>=0&&x<8&&y>=0&&y<8&&!(b in prev)){prev[b]=a;q.push(b)}}
+ const path=[];for(let c=t;c!==null;c=prev[c])path.unshift(c);
+ pos=t;paint(path);
+ $('msg').textContent=`Shortest route: ${path.length-1} move(s), found with breadth-first search.`;
+}
+paint();
+
+['All','Languages','Web','Research'].forEach((g,i)=>{const b=document.createElement('button');b.textContent=g;b.setAttribute('aria-pressed',!i);
+ b.onclick=()=>{[...$('filters').children].forEach(c=>c.setAttribute('aria-pressed',c===b));document.querySelectorAll('[data-g]').forEach(l=>l.classList.toggle('off',g!=='All'&&l.dataset.g!==g))};$('filters').append(b)});
+
+$('theme').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
+</script>
+</body>
+</html>
